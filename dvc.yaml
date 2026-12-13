@@ -1,0 +1,48 @@
+
+stages:
+
+  extract_reports:
+    cmd: python src/extract_iu_reports.py
+    deps:
+      - src/extract_iu_reports.py
+      - data/iu_xray/raw/reports/ecgen-radiology
+    outs:
+      - results/iu_reports.csv
+      - results/iu_image_report_pairs.csv
+
+  preprocess_text:
+    cmd: python src/preprocess_iu_text.py
+    deps:
+      - src/preprocess_iu_text.py
+      - results/iu_reports.csv
+    outs:
+      - results/iu_reports_preprocessed.csv
+
+  prepare_multimodal:
+    cmd: python src/prepare_multimodal_dataset.py
+    deps:
+      - src/prepare_multimodal_dataset.py
+      - results/iu_reports_preprocessed.csv
+      - results/iu_image_report_pairs.csv
+      - data/iu_xray/raw/reports/ecgen-radiology
+    outs:
+      - results/multimodal_candidates.csv
+
+  validate_images:
+    cmd: python src/validate_iu_images.py
+    deps:
+      - src/validate_iu_images.py
+      - results/multimodal_candidates.csv
+      - data/iu_xray/raw/images
+    outs:
+      - results/multimodal_validated.csv
+
+  split_dataset:
+    cmd: python src/split_dataset.py
+    deps:
+      - src/split_dataset.py
+      - results/multimodal_validated.csv
+    outs:
+      - results/splits/train.csv
+      - results/splits/val.csv
+      - results/splits/test.csv

@@ -1,0 +1,109 @@
+schema: '2.0'
+stages:
+  extract_reports:
+    cmd: python src/extract_iu_reports.py
+    deps:
+    - path: data/iu_xray/raw/reports/ecgen-radiology
+      hash: md5
+      md5: cd83509be31cd1e5c4b89ddfb0933701.dir
+      size: 20785154
+      nfiles: 3955
+    - path: src/extract_iu_reports.py
+      hash: md5
+      md5: 68c52c1e88e6f332c4287a21aff9e995
+      size: 4109
+    outs:
+    - path: results/iu_image_report_pairs.csv
+      hash: md5
+      md5: f2028286f86e2df894290bfe3563dc0f
+      size: 2699045
+    - path: results/iu_reports.csv
+      hash: md5
+      md5: 660ead96e5f3992da97f939a88ae02b7
+      size: 1313445
+  preprocess_text:
+    cmd: python src/preprocess_iu_text.py
+    deps:
+    - path: results/iu_reports.csv
+      hash: md5
+      md5: 660ead96e5f3992da97f939a88ae02b7
+      size: 1313445
+    - path: src/preprocess_iu_text.py
+      hash: md5
+      md5: 764fd85775d185b4c1e546dd0822994a
+      size: 2116
+    outs:
+    - path: results/iu_reports_preprocessed.csv
+      hash: md5
+      md5: 776855ef1f1cc9636f7d362d3e5c63bf
+      size: 2685235
+  prepare_multimodal:
+    cmd: python src/prepare_multimodal_dataset.py
+    deps:
+    - path: data/iu_xray/raw/reports/ecgen-radiology
+      hash: md5
+      md5: cd83509be31cd1e5c4b89ddfb0933701.dir
+      size: 20785154
+      nfiles: 3955
+    - path: results/iu_image_report_pairs.csv
+      hash: md5
+      md5: f2028286f86e2df894290bfe3563dc0f
+      size: 2699045
+    - path: results/iu_reports_preprocessed.csv
+      hash: md5
+      md5: 776855ef1f1cc9636f7d362d3e5c63bf
+      size: 2685235
+    - path: src/prepare_multimodal_dataset.py
+      hash: md5
+      md5: c3dedf5153494151405a4ba4283c3c63
+      size: 3353
+    outs:
+    - path: results/multimodal_candidates.csv
+      hash: md5
+      md5: 1f924310095ee3bcdcb9c282d6cc5029
+      size: 697138
+  validate_images:
+    cmd: python src/validate_iu_images.py
+    deps:
+    - path: data/iu_xray/raw/images
+      hash: md5
+      md5: a31966814a6398810b08bbe946e5e89a.dir
+      size: 1369556065
+      nfiles: 7470
+    - path: results/multimodal_candidates.csv
+      hash: md5
+      md5: 1f924310095ee3bcdcb9c282d6cc5029
+      size: 697138
+    - path: src/validate_iu_images.py
+      hash: md5
+      md5: a57c46afe617003610f427c077abb404
+      size: 1742
+    outs:
+    - path: results/multimodal_validated.csv
+      hash: md5
+      md5: c896de369f66b47e2a5878b68cab7929
+      size: 1061478
+  split_dataset:
+    cmd: python src/split_dataset.py
+    deps:
+    - path: results/multimodal_validated.csv
+      hash: md5
+      md5: c896de369f66b47e2a5878b68cab7929
+      size: 1061478
+    - path: src/split_dataset.py
+      hash: md5
+      md5: 059aeb9bf31000a99d823d3f3034214c
+      size: 2965
+    outs:
+    - path: results/splits/test.csv
+      hash: md5
+      md5: c80e90de2161db130394dfd6f9700330
+      size: 159490
+    - path: results/splits/train.csv
+      hash: md5
+      md5: 0ad45832ea58b2ebf5eb40ac80816283
+      size: 741915
+    - path: results/splits/val.csv
+      hash: md5
+      md5: 00365fc1ad14dc8c30f30192d16fef6f
+      size: 160271

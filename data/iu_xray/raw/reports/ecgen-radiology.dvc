@@ -1,0 +1,6 @@
+outs:
+- md5: cd83509be31cd1e5c4b89ddfb0933701.dir
+  size: 20785154
+  nfiles: 3955
+  hash: md5
+  path: ecgen-radiology

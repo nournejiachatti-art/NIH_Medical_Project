@@ -1,3 +1,18 @@
-# Add patterns of files dvc should ignore, which could improve
-# the performance. Learn more at
-# https://dvc.org/doc/user-guide/dvcignore
+# Environnements Python
+.venv/
+.venv_dl/
+**/__pycache__/
+
+# Archives téléchargées
+*.part
+*.tgz
+*.zip
+*.tar
+*.gz
+
+# MLflow
+mlflow.db*
+mlruns/
+mlartifacts/
+# Windows temporary files
+Thumbs.db

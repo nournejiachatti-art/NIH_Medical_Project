@@ -1,5 +1,6 @@
-# Environnement Python
+# Environnements Python
 .venv/
+.venv_dl/
 __pycache__/
 *.pyc
 
@@ -11,17 +12,32 @@ __pycache__/
 *.zip
 *.tar
 *.gz
+*.tgz
+*.part
+
+# Données médicales NIH
+ressources/
 
 # Données et résultats générés
-results/*.csv
+results/**/*.csv
+results/training/
+results/evaluation/
+results/figures/
 
 # Fichiers temporaires
 .ipynb_checkpoints/
 .DS_Store
 
-# Raw medical datasets
-data/
-ressources/
+# MLflow
+mlflow.db
+mlflow.db-*
+mlruns/
+mlartifacts/
 
-# Compressed archives
-*.tgz
+# Checkpoints Deep Learning
+*.pt
+*.pth
+
+# Rapports médicaux XML
+data/iu_xray/raw/reports/**/*.xml
+Thumbs.db
